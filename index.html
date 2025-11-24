@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no" />
+<title>Undangan Halal Bihalal 1447 H</title>
+
+<!-- FONTS -->
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;800&family=Great+Vibes&family=Montserrat:wght@300;400;500;600&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+<!-- ICONS -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+<!-- LIBRARIES -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+<link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
+<style>
+  :root {
+    --gold-primary: #d4af37;
+    --gold-light: #fdf5c9;
+    --gold-dark: #8a6e1e;
+    --green-royal: #041f1a;
+    --text-dark: #1a1a1a;
+    --bg-cream: #fdfbf7;
+    --max-width: 480px;
+  }
+
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  
+  body {
+    margin: 0; padding: 0;
+    font-family: "Montserrat", sans-serif;
+    background-color: #111; 
+    color: var(--text-dark);
+    overflow-x: hidden;
+    background-image: url("https://www.transparenttextures.com/patterns/arabesque.png"); 
+  }
+
+  /* STYLE EMAS PREMIUM */
+  .text-gold-premium {
+    background: linear-gradient(45deg, #b8860b 0%, #d4af37 20%, #fcf6ba 50%, #d4af37 80%, #b8860b 100%);
+    -webkit-background-clip: text; background-clip: text; 
+    color: transparent;
+    text-shadow: 0px 1px 2px rgba(0,0,0,0.1);
+    font-weight: 700;
+  }
+  @supports not (background-clip: text) { .text-gold-premium { background: none; color: #d4af37; } }
+
+  .font-vibes { font-family: "Great Vibes", cursive; }
+  .font-serif { font-family: "Cinzel", serif; }
+  .font-arab { font-family: "Amiri", serif; }
+
+  /* CONTAINER HP */
+  .mobile-container {
+    width: 100%; max-width: var(--max-width);
+    margin: 0 auto; background: var(--bg-cream);
+    min-height: 100vh; position: relative; overflow: hidden;
+    background-image: url('https://www.transparenttextures.com/patterns/cubes.png');
+    box-shadow: 0 0 80px rgba(0,0,0,0.8);
+    padding-bottom: 80px;
+  }
+
+  /* COVER */
+  .cover {
+    position: fixed; top: 0; bottom: 0; left: 0; right: 0; margin: 0 auto; 
+    width: 100%; max-width: var(--max-width); z-index: 9999;
+    background: radial-gradient(circle at bottom, #0f4c3e 0%, #041f1a 60%, #000000 100%);
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    padding: 15px; overflow: hidden;
+    transition: transform 1s cubic-bezier(0.77, 0, 0.175, 1);
+  }
+  .cover.slide-up { transform: translateY(-100%); }
+
+  .stars {
+    position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+    background-image: radial-gradient(2px 2px at 20px 30px, #eee, rgba(0,0,0,0)), radial-gradient(2px 2px at 40px 70px, #fff, rgba(0,0,0,0));
+    background-repeat: repeat; background-size: 200px 200px;
+    animation: twinkle 4s infinite; opacity: 0.4;
+  }
+
+  .arch-frame {
+    position: relative; width: 100%; height: 100%; max-height: 800px;
+    border: 2px solid rgba(212, 175, 55, 0.4); border-radius: 200px 200px 0 0;
+    padding: 0; display: flex; flex-direction: column; align-items: center; justify-content: center;
+    box-shadow: inset 0 0 60px rgba(0,0,0,0.8);
+    background: linear-gradient(180deg, rgba(255,255,255,0.02) 0%, rgba(0,0,0,0.3) 100%);
+    overflow: hidden;
+  }
+  .arch-frame::before {
+    content: ''; position: absolute; top: 6px; left: 6px; right: 6px; bottom: 0;
+    border: 1px solid rgba(212, 175, 55, 0.6); border-bottom: none;
+    border-radius: 194px 194px 0 0; pointer-events: none; z-index: 2;
+  }
+
+  .dome-center {
+    position: absolute; bottom: 0; left: 50%; transform: translateX(-50%);
+    width: 100%; opacity: 1; z-index: 1;
+    mask-image: linear-gradient(to top, rgba(0,0,0,1) 50%, transparent 100%);
+  }
+
+  .lantern-svg { position: absolute; top: -5px; fill: url(#goldGradient); z-index: 5; filter: drop-shadow(0 5px 15px rgba(255, 215, 0, 0.5)); }
+  .lantern-main { width: 80px; left: 50%; margin-left: -40px; animation: swing 6s infinite ease-in-out; }
+  .lantern-left { width: 50px; left: 15%; top: -10px; animation: swing 4s infinite ease-in-out alternate; }
+  .lantern-right { width: 50px; right: 15%; top: -10px; animation: swing 5s infinite ease-in-out alternate-reverse; }
+  .lantern-string { position: absolute; top: 0; width: 1px; background: rgba(212, 175, 55, 0.6); z-index: 4; }
+
+  .cover-content { position: relative; z-index: 10; text-align: center; width: 100%; padding: 20px; margin-top: 60px; }
+  
+  .title-main { 
+    font-family: "Great Vibes", cursive; font-size: 52px; line-height: 1.1; margin: 0 0 5px; 
+    background: linear-gradient(to right, #bf953f, #fcf6ba, #b38728, #fbf5b7, #aa771c);
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    filter: drop-shadow(0 2px 5px rgba(0,0,0,0.5));
+  }
+
+  .btn-open {
+    position: relative;
+    background: linear-gradient(135deg, #bfa048 0%, #e4ca79 50%, #a37e2c 100%);
+    color: #082e28; border: 2px solid #fff; 
+    padding: 16px 50px; border-radius: 50px; 
+    font-size: 15px; font-weight: 800; letter-spacing: 2px; text-transform: uppercase;
+    cursor: pointer; display: inline-flex; align-items: center; gap: 10px; 
+    box-shadow: 0 0 40px rgba(212, 175, 55, 0.6); 
+    transition: all 0.3s; overflow: hidden; font-family: "Cinzel", serif;
+    animation: pulse-gold 2s infinite;
+  }
+  .btn-open::before {
+    content: ''; position: absolute; top: 0; left: -100%; width: 100%; height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.8), transparent);
+    transition: 0.5s;
+  }
+  .btn-open:hover { transform: scale(1.05); box-shadow: 0 0 60px rgba(212, 175, 55, 0.8); color: #000; }
+  .btn-open:hover::before { left: 100%; transition: 0.7s; }
+
+  /* --- MAIN CONTENT --- */
+  section { padding: 40px 20px; text-align: center; position: relative; }
+  
+  /* BOX SALAM */
+  .salam-wrap { 
+    background: #fff; border-radius: 20px; 
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.1); 
+    margin-top: -40px; 
+    padding: 50px 25px 30px 25px; 
+    position: relative; z-index: 2; 
+  }
+
+  .ornamen-wrapper { margin-bottom: 15px; margin-top: -20px; position: relative; z-index: 3; }
+
+  .schedule-box { 
+    background: linear-gradient(135deg, var(--green-royal) 0%, #0f3d3e 100%); 
+    border: 2px solid var(--gold-dark); color: #fff; border-radius: 20px; 
+    padding: 40px 20px; position: relative; overflow: hidden; 
+    box-shadow: 0 15px 50px rgba(4, 31, 26, 0.4);
+  }
+  
+  .btn-maps-effect { 
+    display: inline-flex; align-items: center; gap: 10px;
+    background: linear-gradient(45deg, #d4af37, #aa8c2c); 
+    color: #fff; 
+    padding: 14px 35px; border-radius: 50px; 
+    text-decoration: none; font-weight: 700; font-size: 14px; 
+    box-shadow: 0 10px 20px rgba(212, 175, 55, 0.3);
+    transition: all 0.3s ease; border: 2px solid rgba(255,255,255,0.2);
+  }
+  .btn-maps-effect:hover { 
+    transform: translateY(-5px); 
+    box-shadow: 0 15px 30px rgba(212, 175, 55, 0.5);
+    background: linear-gradient(45deg, #aa8c2c, #d4af37); 
+  }
+  .btn-maps-effect i { font-size: 18px; animation: bounce-arrow 2s infinite; }
+
+  .static-countdown { display: flex; justify-content: center; gap: 10px; margin: 30px 0; }
+  .sc-item { background: rgba(0,0,0,0.3); padding: 12px; border-radius: 12px; border: 1px solid rgba(212, 175, 55, 0.3); min-width: 65px; }
+  .sc-val { font-family: "Cinzel", serif; font-size: 26px; font-weight: 700; color: var(--gold-light); display: block; }
+  .sc-label { font-size: 9px; text-transform: uppercase; opacity: 0.8; letter-spacing: 1px; }
+
+  /* --- GALERI MASONRY (FIXED FOR WIDE IMAGES) --- */
+  .gallery-grid { 
+    /* Menggunakan Kolom CSS agar foto menyesuaikan tinggi aslinya */
+    column-count: 2; 
+    column-gap: 10px; 
+  }
+  
+  .gallery-item { 
+    /* Hapus aspect-ratio dan height fix agar tidak memotong */
+    break-inside: avoid; /* Mencegah foto terpotong di tengah */
+    margin-bottom: 10px; /* Jarak antar foto vertikal */
+    border-radius: 12px; 
+    overflow: hidden; 
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1); 
+    border: 2px solid #fff;
+    background: #000;
+  }
+  
+  .gallery-item img, .gallery-item video { 
+    width: 100%; 
+    height: auto; /* Tinggi otomatis mengikuti gambar */
+    display: block; 
+    transition: transform 0.5s;
+  }
+  .gallery-item:hover img { transform: scale(1.05); }
+
+  /* Floating Timer */
+  .floating-timer { position: fixed; top: 0; left: 50%; transform: translateX(-50%) translateY(-100%); z-index: 9998; width: 100%; max-width: var(--max-width); background: rgba(4, 31, 26, 0.95); backdrop-filter: blur(10px); border-bottom: 1px solid var(--gold-dark); padding: 10px 0; display: flex; justify-content: center; gap: 20px; box-shadow: 0 5px 20px rgba(0,0,0,0.3); transition: transform 0.5s ease-in-out; }
+  .floating-timer.show { transform: translateX(-50%) translateY(0); }
+  .ft-item { text-align: center; min-width: 40px; }
+  .ft-val { font-family: "Cinzel", serif; font-size: 16px; font-weight: 700; line-height: 1; background: linear-gradient(to bottom, #fcf6ba, #bf953f); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+  .ft-lbl { font-size: 8px; color: #ccc; text-transform: uppercase; letter-spacing: 1px; margin-top: 2px; }
+
+  /* RSVP & Nav */
+  .rsvp-box { background: #fff; padding: 20px; border-radius: 20px; margin-bottom: 20px; border-top: 5px solid var(--green-royal); }
+  .nav-bar { position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%); background: rgba(255,255,255,0.95); padding: 12px 25px; border-radius: 50px; display: flex; gap: 25px; z-index: 100; opacity: 0; visibility: hidden; transition: 0.5s; box-shadow: 0 5px 20px rgba(0,0,0,0.1); }
+  .nav-btn { font-size: 20px; color: #aaa; cursor: pointer; transition: 0.3s; } .nav-btn.active { color: var(--gold-dark); transform: translateY(-3px); }
+  
+  .music-fab { 
+      position: fixed; 
+      bottom: 100px; left: 20px; /* DI KIRI BAWAH */
+      width: 40px; height: 40px; 
+      background: #fff; border-radius: 50%; 
+      display: flex; align-items: center; justify-content: center; 
+      z-index: 101; opacity: 0; transition: 0.5s; 
+      color: var(--green-royal); 
+      box-shadow: 0 5px 15px rgba(0,0,0,0.1); border: 1px solid #eee;
+  }
+  @media (min-width: 481px) { .music-fab { left: 50%; margin-left: -220px; bottom: 100px; } }
+
+  /* ANIMASI */
+  .spin { animation: spin 3s linear infinite; }
+  @keyframes swing { 0% { transform: rotate(3deg); } 100% { transform: rotate(-3deg); } }
+  @keyframes twinkle { 0%, 100% { opacity: 0.2; } 50% { opacity: 0.5; } }
+  @keyframes pulse-gold { 0% { box-shadow: 0 0 0 0 rgba(212, 175, 55, 0.7); } 70% { box-shadow: 0 0 0 15px rgba(212, 175, 55, 0); } 100% { box-shadow: 0 0 0 0 rgba(212, 175, 55, 0); } }
+  @keyframes bounce-arrow { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-3px); } }
+</style>
+</head>
+<body>
+
+<!-- GRADIENT DEFINITION -->
+<svg width="0" height="0" style="position: absolute;"><defs><linearGradient id="goldGradient" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" style="stop-color:#fcf6ba;stop-opacity:1" /><stop offset="50%" style="stop-color:#bf953f;stop-opacity:1" /><stop offset="100%" style="stop-color:#aa771c;stop-opacity:1" /></linearGradient></defs></svg>
+
+<!-- COVER -->
+<div class="cover" id="cover">
+  <div class="stars"></div>
+  
+  <div class="arch-frame">
+    <div class="lantern-container">
+        <div class="lantern-string ls-main" style="height: 100px; left: 50%;"></div>
+        <div class="lantern-string ls-left" style="height: 80px; left: 15%;"></div>
+        <div class="lantern-string ls-right" style="height: 80px; right: 15%;"></div>
+        <svg class="lantern-svg lantern-left" viewBox="0 0 512 512"><path d="M256 32C190 32 136 86 136 152V392C136 458 190 512 256 512C322 512 376 458 376 392V152C376 86 322 32 256 32ZM256 464C216 464 184 432 184 392V152C184 112 216 80 256 80C296 80 328 112 328 152V392C328 432 296 464 256 464Z"/><path d="M256 112V392" stroke="url(#goldGradient)" stroke-width="10" stroke-linecap="round"/></svg>
+        <svg class="lantern-svg lantern-main" viewBox="0 0 512 512"><path d="M256 0C170 0 100 70 100 156V356C100 442 170 512 256 512C342 512 412 442 412 356V156C412 70 342 0 256 0ZM256 450C204 450 162 408 162 356V156C162 104 204 62 256 62C308 62 350 104 350 156V356C350 408 308 450 256 450Z"/><circle cx="256" cy="256" r="40" fill="rgba(255,215,0,0.5)" filter="blur(10px)"><animate attributeName="opacity" values="0.5;1;0.5" dur="2s" repeatCount="indefinite"/></circle></svg>
+        <svg class="lantern-svg lantern-right" viewBox="0 0 512 512"><path d="M256 32C190 32 136 86 136 152V392C136 458 190 512 256 512C322 512 376 458 376 392V152C376 86 322 32 256 32ZM256 464C216 464 184 432 184 392V152C184 112 216 80 256 80C296 80 328 112 328 152V392C328 432 296 464 256 464Z"/><path d="M256 112V392" stroke="url(#goldGradient)" stroke-width="10" stroke-linecap="round"/></svg>
+    </div>
+
+    <div class="cover-content">
+      <div style="font-family: 'Cinzel', serif; font-size: 10px; letter-spacing: 3px; color: #fdf5c9; border-bottom: 1px solid #8a6e1e; padding-bottom: 5px; margin-bottom: 15px;">UNDANGAN SILATURAHMI</div>
+      <div style="font-family: 'Amiri', serif; font-size: 26px; color: #d4af37; margin-bottom: 10px;" data-aos="zoom-in">بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيم</div>
+      <h1 class="title-main" data-aos="fade-up" style="font-family:'Great Vibes',cursive; font-size:52px; margin:0; background:linear-gradient(to right, #bf953f, #fcf6ba, #aa771c); -webkit-background-clip:text; color:transparent;">Halal Bihalal</h1>
+      <div style="font-family: 'Cinzel', serif; font-size: 11px; color: #fff; letter-spacing: 3px; margin-bottom: 30px;">IDUL FITRI 1447 H</div>
+      <div class="guest-box" style="background: rgba(255,255,255,0.1); border: 1px solid rgba(255,215,0,0.3); border-radius: 12px; padding: 15px; width: 80%; margin: 0 auto 20px;">
+        <div style="font-size: 10px; color: #fdf5c9; letter-spacing: 1px; margin-bottom: 5px;">Kepada Yth. Bapak/Ibu/Saudara/i</div>
+        <div id="guestNameDisplay" style="font-size: 18px; font-weight: 700; color: #fff;">Keluarga Besar Darmo Soekarno</div>
+      </div>
+      <button class="btn-open" id="openBtn">Buka Undangan</button>
+    </div>
+    <img src="bacground page.jpg" class="dome-center" onerror="this.style.display='none'">
+  </div>
+</div>
+
+<!-- FLOATING TIMER (STICKY) -->
+<div class="floating-timer" id="floatingTimer">
+    <div class="ft-item"><span class="ft-val" id="ft-d">0</span><span class="ft-lbl">Hari</span></div>
+    <div class="ft-item"><span class="ft-val" id="ft-h">0</span><span class="ft-lbl">Jam</span></div>
+    <div class="ft-item"><span class="ft-val" id="ft-m">0</span><span class="ft-lbl">Menit</span></div>
+    <div class="ft-item"><span class="ft-val" id="ft-s">0</span><span class="ft-lbl">Detik</span></div>
+</div>
+
+<!-- MAIN CONTENT -->
+<div class="mobile-container">
+  <div class="music-fab" id="musicBtn"><i class="fas fa-compact-disc spin"></i></div>
+
+  <!-- SECTION SALAM -->
+  <section id="home">
+    <div style="height: 200px; background: var(--green-royal); margin: -50px -20px 0; border-radius: 0 0 50% 50%;"></div>
+    <div class="salam-wrap" data-aos="fade-up">
+      
+      <!-- KALIGRAFI MINAL AIDIN -->
+      <div class="ornamen-wrapper" style="margin-top: 0; margin-bottom: 10px;">
+          <h2 class="text-gold-premium font-arab" style="font-size: 42px; margin: 0; line-height: 1.4; text-shadow: 0 2px 10px rgba(212,175,55,0.2);">
+            مِنَ الْعَائِدِيْنَ وَالْفَائِزِيْنَ
+          </h2>
+      </div>
+      
+      <!-- ASSALAMUALAIKUM -->
+      <h3 class="text-gold-premium font-serif" style="font-size: 24px; margin: 15px 0; letter-spacing: 1px; line-height: 1.3;">
+        ASSALAMU’ALAIKUM WR. WB.
+      </h3>
+      
+      <p style="font-size: 14px; line-height: 1.8; color: #666; margin-top: 15px;">
+        Dengan penuh rasa syukur atas limpahan rahmat dan ridho Allah SWT, kami mengundang Bapak/Ibu/Saudara/i untuk hadir dalam acara Silaturahmi & Halal Bihalal Keluarga Besar Darmo Soekarno, sebagai momentum untuk memperkuat jalinan kekeluargaan serta mempererat ukhuwah di antara kita semua.
+      </p>
+    </div>
+  </section>
+
+  <!-- SECTION JADWAL -->
+  <section id="schedule">
+    <div style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; opacity: 0.1; pointer-events: none; background-image: url('https://www.transparenttextures.com/patterns/arabesque.png');"></div>
+    
+    <div class="schedule-box" data-aos="flip-left" style="position: relative; z-index: 10;">
+      <h2 class="font-vibes" style="font-size: 48px; margin: 0; color: var(--gold-light); text-shadow: 0 2px 5px rgba(0,0,0,0.3);">Waktu & Tempat</h2>
+      
+      <div style="background: rgba(255,255,255,0.1); border: 1px solid var(--gold-primary); padding: 20px; border-radius: 15px; margin: 20px 0; display: inline-block;">
+        <div style="font-size: 32px; font-weight: 700; color: var(--gold-light); font-family: 'Cinzel', serif;">22</div>
+        <div style="font-size: 16px; text-transform: uppercase; letter-spacing: 3px;">Maret 2026</div>
+      </div>
+      
+      <div class="static-countdown">
+        <div class="sc-item"><span class="sc-val" id="sc-d">0</span><span class="sc-label">Hari</span></div>
+        <div class="sc-item"><span class="sc-val" id="sc-h">0</span><span class="sc-label">Jam</span></div>
+        <div class="sc-item"><span class="sc-val" id="sc-m">0</span><span class="sc-label">Menit</span></div>
+        <div class="sc-item"><span class="sc-val" id="sc-s">0</span><span class="sc-label">Detik</span></div>
+      </div>
+
+      <div style="margin-bottom: 30px; font-weight: 600; font-size: 18px;">Pukul 09.00 WIB - 12.30 WIB</div>
+      
+      <!-- TOMBOL GOOGLE MAPS -->
+      <div style="border-top: 1px solid rgba(212,175,55,0.3); padding-top: 20px;">
+        <div style="font-size: 20px; font-weight: 700; color: var(--gold-light); margin-bottom: 5px;">Resto Pacean & Kolam Renang</div>
+        <div style="font-size: 13px; opacity: 0.8; margin-bottom: 20px;">Jl sigaluh sempol jembatan sigaluh Sempol, Kec. Sukoharjo, Kabupaten Wonosobo, Jawa Tengah </div>
+        
+        <a href="https://maps.app.goo.gl/LTyzQgZy9wSpFQsr5" target="_blank" class="btn-maps-effect">
+          <i class="fas fa-map-marked-alt"></i> Lihat Lokasi (Maps)
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION GALLERY (MASONRY ANTI POTONG) -->
+  <section id="gallery" style="background: #fff;">
+    <h2 class="font-serif text-gold-premium" style="font-size: 28px; margin-bottom: 20px;">Galeri Kenangan</h2>
+    <div class="gallery-grid">
+      <div class="gallery-item">
+        <video controls playsinline loop style="background: #000;">
+            <source src="vidio 1.mp4" type="video/mp4">
+        </video>
+      </div>
+      <div class="gallery-item"><img src="10.jpg.jpeg" alt="6"></div>
+      <div class="gallery-item"><img src="9.jpg.jpeg" alt="2"></div>
+      <div class="gallery-item"><img src="6.jpg.jpeg" alt="3"></div>
+      <div class="gallery-item"><img src="2.jpg.jpeg" alt="4"></div>
+      <div class="gallery-item"><img src="7.jpg.jpeg" alt="5"></div>
+      <div class="gallery-item"><img src="3.jpg.jpeg" alt="6"></div>
+      <div class="gallery-item"><img src="4.jpg.jpeg" alt="6"></div>
+      <div class="gallery-item"><img src="5.jpg.jpeg" alt="6"></div>
+
+    </div>
+  </section>
+
+  <!-- SECTION RSVP -->
+  <section id="guestbook" style="padding-bottom: 100px;">
+    <div class="rsvp-box">
+      <h3 class="font-serif" style="margin-top: 0; color: var(--green-royal);">Konfirmasi Kehadiran</h3>
+      <p style="font-size: 13px; color: #666; margin-bottom: 20px;">Silakan isi formulir di bawah ini.</p>
+      <div style="position: relative; width: 100%; height: 600px; overflow: hidden; border-radius: 10px;">
+        <iframe src="https://docs.google.com/forms/d/e/1FAIpQLScKbwEX8t2g3SzdZAviosGJKkPUJBT75Q7FoKJGfMi-B8FIZQ/viewform?usp=header" width="100%" height="100%" style="border:none;">Loading...</iframe>
+      </div>
+    </div>
+    <div style="margin-top: 40px; font-size: 12px; opacity: 0.5;">&copy; 2026 AKSR. All Rights Reserved.</div>
+  </section>
+</div>
+
+<!-- NAV BAR -->
+<div class="nav-bar" id="navbar">
+  <div class="nav-btn active" onclick="scrollToEl('home')"><i class="fas fa-home"></i></div>
+  <div class="nav-btn" onclick="scrollToEl('schedule')"><i class="fas fa-calendar-alt"></i></div>
+  <div class="nav-btn" onclick="scrollToEl('gallery')"><i class="fas fa-images"></i></div>
+  <div class="nav-btn" onclick="scrollToEl('guestbook')"><i class="fas fa-clipboard-list"></i></div>
+</div>
+
+<audio id="bgAudio" loop><source src="song 2.mp3" type="audio/mpeg"></audio>
+
+<script>
+  AOS.init({ duration: 1000, once: true });
+  const cover = document.getElementById('cover'), openBtn = document.getElementById('openBtn'), audio = document.getElementById('bgAudio');
+  const musicBtn = document.getElementById('musicBtn'), navbar = document.getElementById('navbar');
+  let isPlaying = false;
+
+  openBtn.addEventListener('click', () => {
+    cover.classList.add('slide-up');
+    audio.play().then(() => isPlaying = true).catch(e => console.log("Audio blocked"));
+    setTimeout(() => { musicBtn.style.opacity = '1'; navbar.style.opacity = '1'; navbar.style.visibility = 'visible'; }, 800);
+  });
+
+  musicBtn.addEventListener('click', () => {
+    if(isPlaying) { audio.pause(); musicBtn.innerHTML = '<i class="fas fa-play"></i>'; }
+    else { audio.play(); musicBtn.innerHTML = '<i class="fas fa-compact-disc spin"></i>'; }
+    isPlaying = !isPlaying;
+  });
+
+  function scrollToEl(id) {
+    const el = document.getElementById(id);
+    const offset = 60;
+    const bodyRect = document.body.getBoundingClientRect().top;
+    const elementRect = el.getBoundingClientRect().top;
+    const elementPosition = elementRect - bodyRect;
+    const offsetPosition = elementPosition - offset;
+    window.scrollTo({ top: offsetPosition, behavior: "smooth" });
+  }
+
+  const floatTimer = document.getElementById('floatingTimer');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+        if (!entry.isIntersecting && cover.classList.contains('slide-up')) {
+            floatTimer.classList.add('show');
+        } else {
+            floatTimer.classList.remove('show');
+        }
+    });
+  }, { threshold: 0 });
+  observer.observe(document.querySelector('.static-countdown'));
+
+  const targetDate = new Date("March 22, 2026 09:00:00").getTime();
+  setInterval(() => {
+    const now = new Date().getTime();
+    const diff = targetDate - now;
+    if (diff < 0) return;
+    const d = Math.floor(diff / (1000 * 60 * 60 * 24));
+    const h = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+    const m = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+    const s = Math.floor((diff % (1000 * 60)) / 1000);
+    
+    document.getElementById('sc-d').innerText = d; document.getElementById('sc-h').innerText = h;
+    document.getElementById('sc-m').innerText = m; document.getElementById('sc-s').innerText = s;
+    document.getElementById('ft-d').innerText = d; document.getElementById('ft-h').innerText = h;
+    document.getElementById('ft-m').innerText = m; document.getElementById('ft-s').innerText = s;
+  }, 1000);
+
+  const urlParams = new URLSearchParams(window.location.search);
+  const guestName = urlParams.get('to');
+  if(guestName) document.getElementById('guestNameDisplay').innerText = guestName;
+</script>
+</body>
+</html>
